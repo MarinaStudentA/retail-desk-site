@@ -164,3 +164,42 @@
 html:not(.has-dialogs) [data-detail],.has-dialogs .detail-fallback,
 html:not(.has-menu) .menu-toggle,.menu-fallback,.long-draft[hidden] {display:none}
 @media(max-width:960px){html:not(.has-menu) .menu-fallback{display:inline-flex;min-height:44px;align-items:center;margin-left:auto;color:#513294}}
+
+/* Retail Desk presentation treatment for the shopper's journey. */
+.format-cover {display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.45fr);align-items:center;gap:clamp(20px,4vw,60px);padding:clamp(22px,3.5vw,48px);background:#211c30;color:#fff;border-radius:22px}
+.format-cover .cover-copy h3 {font:600 clamp(1.65rem,3.15vw,3.15rem)/1.12 Unbounded,sans-serif;letter-spacing:-.048em;color:#deffa0;margin:0}
+.cover-copy p,.guide-next p,.chapter-heading p {line-height:1.6;margin:14px 0 0;max-width:52ch}
+.cover-link {display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:white;text-decoration:underline;text-underline-offset:.27em;font-weight:600}
+.cover-link:hover {color:#deffa0}
+.format-cover figure,.format-chapter figure {margin:0;min-width:0}
+.format-cover img,.format-chapter figure img {display:block;width:100%;height:auto;border-radius:12px}
+.format-cover figcaption,.format-chapter figcaption,.mock-credit {margin:10px 0 0;font-size:.875rem;line-height:1.5}
+.format-cover figcaption,.checkout-chapter .mock-credit {color:#d8d2e3}
+.client-home .home-app-heading {margin:clamp(28px,4vw,52px) 0 18px}
+.interior-page .guide-intro {background:#211c30;color:#fff}
+.guide-intro .crumb a,.guide-index a {color:#e0ffa5}
+.guide-head,.chapter-heading,.guide-next {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(210px,.75fr);align-items:end;gap:clamp(20px,7vw,100px)}
+.guide-intro h1 {max-width:17ch}.guide-intro .page-lead {color:#ede9f3;max-width:56ch}
+.guide-index {display:grid;align-self:end}.guide-index a {display:flex;align-items:center;padding:10px 0;min-height:44px;border-top:1px solid #655b74;text-decoration:underline;text-underline-offset:4px}
+.format-chapter {padding:clamp(42px,5.5vw,80px) 0}.format-chapter h2 {margin:0 0 24px;max-width:22ch}
+.chapter-layout {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(26px,6.5vw,94px);align-items:start}
+.format-lines {margin:0}.format-lines>div {border-top:1px solid #c8c2d3;padding:16px 0}
+.format-lines dt,.checkout-pair strong {font:550 clamp(1rem,1.3vw,1.22rem)/1.45 Unbounded,Arial,sans-serif;letter-spacing:-.035em}
+.format-lines dd {margin:5px 0 0;line-height:1.55;color:#494351;max-width:62ch}
+.format-chapter figcaption {color:#4c4557}.format-chapter figcaption a {color:#523497;text-underline-offset:3px}
+.store-chapter {background:#f5f3fa}.store-chapter .chapter-layout {grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+.checkout-chapter {background:#211c30;color:white}.chapter-heading {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;margin-bottom:26px}.chapter-heading p {margin-top:0;color:#eee9f4}
+.checkout-pair {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(18px,3vw,44px)}
+.checkout-pair img {background:#322b3c}.checkout-pair figcaption {color:#e7e2ee}.checkout-pair strong {display:block;color:#e0ffa5;margin-bottom:4px}
+.checkout-chapter .mock-credit {margin-top:24px;max-width:78ch}
+.guide-next {align-items:center}.guide-next h2 {margin:0}.guide-next a {justify-self:start}
+.guide-crosslink {margin-top:16px}
+@media(max-width:760px){
+ .format-cover,.guide-head,.chapter-layout,.store-chapter .chapter-layout,.chapter-heading,.guide-next {grid-template-columns:1fr;gap:20px}
+ .guide-index {grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0 12px}
+ .checkout-pair {grid-template-columns:1fr;gap:25px}.checkout-pair figure:last-child img {width:min(80%,360px)}
+ .chapter-heading h2 {margin-bottom:0}.store-chapter .chapter-layout figure {order:-1}
+ .cover-link {margin-top:6px}
+}
+.front-copy h1 span {color:#563497}
+.checkout-chapter .mock-credit a {color:#deffa0;text-underline-offset:3px}
