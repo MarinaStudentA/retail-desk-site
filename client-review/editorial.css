@@ -203,3 +203,16 @@ html:not(.has-menu) .menu-toggle,.menu-fallback,.long-draft[hidden] {display:non
 }
 .front-copy h1 span {color:#563497}
 .checkout-chapter .mock-credit a {color:#deffa0;text-underline-offset:3px}
+
+.sample-device {align-self:start;margin:5px 0 0;padding:16px 10px 24px;text-align:left;min-height:265px}
+.sample-heading,.sample-ad span {display:block;font:550 clamp(.93rem,1.3vw,1.22rem)/1.28 Unbounded,sans-serif;letter-spacing:-.04em}
+.sample-ad {margin-top:12px;padding:12px 9px 5px;background:#dfffa0;border-radius:12px}
+.sample-ad img {display:block;width:100%;height:auto;max-height:125px;object-fit:contain}
+.sample-category,.flavour {margin-top:10px;padding:9px 7px;background:#f0ecfa;border-radius:9px;color:#332646;font-weight:600}
+.flavour {display:flex;align-items:center;gap:8px;min-height:54px}
+.flavour::before {content:"";flex:none;width:18px;height:30px;background:#f0bf50;border-radius:7px}
+.flavour.berry::before {background:#ae6f91}
+.scheme-example img {background:#f0edf8}
+.meeting-date {aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8%;color:#e0ffa5;background:#282331;border-radius:12px}
+.meeting-date span {color:#fff;font-size:.95rem}.meeting-date time {font:550 clamp(1.05rem,2.1vw,1.9rem)/1.25 Unbounded,sans-serif}
+@media(max-width:600px){.sample-device{padding:10px 6px 14px;min-height:200px}.sample-ad{padding:9px 6px 3px}.flavour{font-size:.77rem;gap:4px;padding-inline:5px}}
