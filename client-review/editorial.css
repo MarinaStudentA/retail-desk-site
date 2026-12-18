@@ -216,3 +216,50 @@ html:not(.has-menu) .menu-toggle,.menu-fallback,.long-draft[hidden] {display:non
 .meeting-date {aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:8%;color:#e0ffa5;background:#282331;border-radius:12px}
 .meeting-date span {color:#fff;font-size:.95rem}.meeting-date time {font:550 clamp(1.05rem,2.1vw,1.9rem)/1.25 Unbounded,sans-serif}
 @media(max-width:600px){.sample-device{padding:10px 6px 14px;min-height:200px}.sample-ad{padding:9px 6px 3px}.flavour{font-size:.77rem;gap:4px;padding-inline:5px}}
+
+.overview-links {display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 24px}
+.overview-home :is(.overview-links a,.format-page-link,.card-preview):focus-visible,
+.format-more summary:focus-visible {outline:3px solid #7257c9;outline-offset:4px}
+.overview-home .dark .overview-links a {color:#deffa0}
+.overview-home .format-body .card-preview {display:block;min-height:44px;width:fit-content;padding:4px 0;background:none;color:#52358d;text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:.88rem}
+html:not(.has-dialogs) .overview-home .card-preview {display:none}
+.overview-home .button:not(.button-glass,.button-lime) {background:linear-gradient(110deg,#6142b9,#55469e);border-color:transparent}
+.app-more-layout {display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:clamp(22px,4vw,60px);padding-bottom:20px}
+.app-more-layout .screen-switch {margin:0}
+.app-more-layout .sample-ad img {border-radius:0}
+@media(max-width:850px){.app-more-layout{grid-template-columns:1fr}.app-more-layout .campaign-demo{max-width:600px}}
+.overview-home .inquiry h2 {margin-bottom:8px}
+.detail-dialog>.line-link {display:flex;width:fit-content;margin:8px 0 16px}
+.chapter-introduction {display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,5vw,80px);align-items:start;margin-bottom:28px}
+.chapter-introduction h2,.chapter-introduction p {margin:0}
+.chapter-introduction p,.app-format figcaption p,.store-notes p {max-width:58ch;line-height:1.65}
+.app-examples {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(25px,3.8vw,56px) 24px}
+.app-examples .app-format:first-child {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);align-items:center;background:#f1eef9;border-radius:20px;overflow:hidden}
+.app-format-art {display:grid;place-items:center;background:#eeebf7;border-radius:16px}
+.app-format:nth-child(2) .app-format-art {background:#f3f1f6}
+.app-format:first-child .app-format-art {background:#e8e2f5;border-radius:0}
+.app-format .app-format-art img {width:100%;height:clamp(205px,26vw,365px);object-fit:contain}
+.app-format:first-child .app-format-art img {height:clamp(255px,33vw,465px)}
+.app-examples .app-format figcaption {margin:16px 0 0;padding:0 2px;font-size:1rem}
+.app-examples .app-format:first-child figcaption {margin:0;padding:clamp(20px,3vw,48px)}
+.app-format h3 {margin:4px 0 10px;color:#272032;font-size:clamp(1.2rem,2.2vw,2rem);line-height:1.25;letter-spacing:-.035em}
+.app-format figcaption p {margin:0}
+.app-format .format-moment {font-size:.84rem;font-weight:650;color:#5a4186}
+.format-more {margin-top:30px;border-block:1px solid #c8c2d3}
+.format-more summary {cursor:pointer;font-weight:650;color:#493370;padding:15px 0;min-height:48px}
+.store-example {display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,.72fr);align-items:end;gap:clamp(18px,3.5vw,48px)}
+.store-example figcaption {padding:0 0 4px;max-width:32ch}
+.store-example strong {display:block;font:550 clamp(1.2rem,2.2vw,1.9rem)/1.25 Unbounded,sans-serif;color:#31293d;letter-spacing:-.04em;margin-bottom:10px}
+.store-notes {margin-top:30px}
+.store-notes .format-lines {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.store-notes p {margin:0}
+@media(max-width:700px){
+ .chapter-introduction,.store-example,.app-examples,.app-examples .app-format:first-child,.store-notes .format-lines {grid-template-columns:1fr}
+ .chapter-introduction {gap:12px;margin-bottom:20px}
+ .app-examples {gap:27px}
+ .app-examples .app-format:first-child {grid-column:auto}
+ .app-format .app-format-art img,.app-format:first-child .app-format-art img {height:auto;aspect-ratio:4/3}
+ .app-examples .app-format:first-child figcaption {padding:16px 18px 20px}
+ .store-example {gap:4px}.store-example figcaption {max-width:52ch}
+ .store-notes .format-lines {gap:0}
+}
