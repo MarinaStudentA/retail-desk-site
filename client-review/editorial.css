@@ -144,8 +144,11 @@
 .evidence-figure a {color:#50328c;text-underline-offset:.2em}
 .directory-card {border-radius:16px;background:white}
 .directory-media {overflow:hidden}
-.directory-media.retailer-sample {background:#dfebd8}
-.directory-media.retailer-sample img {height:100%;width:100%;object-fit:contain}
+.directory-card:has(.retailer-sample) {grid-template-rows:auto 1fr}
+.directory-media.retailer-sample {
+  width:100%;aspect-ratio:1120/436;grid-template:minmax(0,1fr) / minmax(0,1fr)
+}
+.directory-media.retailer-sample img {height:100%;width:100%;object-fit:cover;object-position:center 43%}
 .directory-media.tall-sample {background:#eae2f0;align-items:start}
 .directory-media.tall-sample img {width:124px;height:auto;margin-top:8px;border-radius:10px;border:2px solid #32293b}
 .feature-card {border-radius:0;background:transparent;border-top:1px solid #cbc6d6}
