@@ -94,11 +94,26 @@
 .pilot-line>div:last-child {display:flex;flex-direction:column;align-items:flex-start;gap:6px}
 .pilot-line .button {white-space:nowrap}
 .contact-address {display:inline-block;margin:15px 0 25px;color:#513294;font-size:1.12rem}
-.byline {display:flex;align-items:center;gap:18px;max-width:440px;color:#231f29;text-decoration:none}
-.byline img {display:block;width:clamp(100px,12vw,165px);height:105px;border-radius:12px;object-fit:cover}
-.byline strong,.byline small {display:block}
-.byline small {font-size:.86rem}
-.byline-link {font-size:.88rem}
+.byline {
+  display:flex;align-items:center;gap:clamp(12px,1.6vw,22px);max-width:426px;
+  color:#494351;text-decoration:none;border-radius:18px
+}
+.byline-portrait {
+  flex:none;width:clamp(78px,9vw,112px);aspect-ratio:1;overflow:hidden;
+  background:white;border-radius:18px
+}
+.byline-portrait img {
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center top;
+  transform:scale(1.48);transform-origin:50% 24%
+}
+.byline-info {display:grid;justify-items:start;gap:5px;font-size:.92rem;line-height:1.45}
+.byline strong {font:550 clamp(1rem,1.48vw,1.24rem)/1.3 Unbounded,Arial,sans-serif;letter-spacing:-.03em;color:#231f29}
+.byline-link {font-size:.9rem;min-height:0;padding:2px 0}
+.byline:focus-visible {outline:3px solid #6840db;outline-offset:5px}
+.contact-side .byline {margin-bottom:32px}
+@media(min-width:701px) and (max-width:850px){
+  .contact-side .byline-link {font-size:.84rem}
+}
 .inquiry .email-panel {background:white;border:1px solid #e1dee6}
 @media(min-width:1440px){.header{top:16px}}
 @media(max-width:1050px){
@@ -130,7 +145,8 @@
   .device-frame{border-radius:18px;border-width:3px}
   .network-line span{width:100%}.network-line .all-networks{margin-left:0}
   .pilot-line{display:grid}.pilot-line>div:last-child{align-items:flex-start}
-  .byline{margin-bottom:5px}.byline img{height:82px}
+  .byline{margin-bottom:8px}.byline-portrait{width:clamp(76px,23vw,96px)}
+  .byline-info {font-size:.875rem}
 }
 /* Reference images retain their original framing and sit next to their source. */
 .interior-page .page-intro {padding-top:clamp(112px,10.6vw,158px);background:#f7f6fb;border-bottom:1px solid #e3e0e8}
