@@ -344,3 +344,145 @@ html:not(.has-dialogs) .overview-home .card-preview {display:none}
   .byline {gap:10px}
   .byline .founder-email {font-size:.8rem}
 }
+
+/* Section rhythm. The links and notes describe the adjacent content. */
+.overview-home {
+  --block-space:clamp(36px,4.35vw,64px);
+  --group-space:clamp(20px,2.1vw,32px);
+  --note-space:12px
+}
+.overview-home>section:not(.hero) {padding-block:var(--block-space)}
+.overview-home>section>.container.stack {gap:var(--group-space)}
+.overview-home .section-heading {gap:12px}
+.overview-home .stack>.overview-links {margin-top:calc(var(--note-space) - var(--group-space))}
+.overview-home .overview-links {gap:0 24px}
+.overview-home #formats .small {margin-top:calc(18px - var(--group-space));line-height:1.55}
+.overview-home #formats .overview-links {margin-top:calc(4px - var(--group-space))}
+.overview-home .analytics-actions {display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;width:100%}
+.overview-home .analytics-actions .button {align-self:center;white-space:normal;text-align:left}
+.overview-home #analytics .fine {margin-top:calc(10px - var(--group-space));font-size:.875rem;line-height:1.5;color:#e3e1eb}
+.overview-home .analytics-intro {padding:clamp(20px,2vw,28px);font-size:clamp(1rem,1.22vw,1.125rem)}
+.overview-home .metrics {padding:clamp(14px,1.65vw,24px)}
+.overview-home .metrics article {min-height:0}
+.overview-home .steps li {min-height:0;gap:14px}
+.overview-home .steps .number {font-size:1.6rem;color:#615790}
+.overview-home .cycle li {gap:16px}
+.overview-home .cycle li:not(:last-child) span {color:#625d73}
+.overview-home .cycle li:last-child {background:#5936b7}
+.overview-home .cycle li:last-child span {color:white}
+.overview-home .audience-card {min-height:0;gap:14px}
+.overview-home .format-label,.overview-home .audience-card h3,.overview-home .audience-card .number,.overview-home .steps h3 {color:#5634b4}
+.overview-home .format-body {gap:14px;min-height:0}
+.overview-home .team-caption {margin-top:22px}
+.overview-home .contact-address {margin:4px 0 20px;min-height:36px}
+.overview-home .byline {border-radius:0;border-top:1px solid #d6d3df;padding-top:20px}
+@media(min-width:961px){
+  .overview-home #home {padding-block:clamp(132px,10.5vw,160px) 44px}
+  .overview-home .hero-grid {min-height:0}
+  .overview-home .cycle {margin-top:32px}
+}
+@media(max-width:960px){
+  .header .menu-toggle {order:0}
+  .header .nav nav.open {gap:0;max-height:calc(100dvh - 106px)}
+  .header .nav nav a {min-height:44px}
+}
+@media(max-width:700px){
+  .overview-home .steps li {padding:20px}
+  .overview-home .steps li p {font-size:.94rem}
+  .overview-home .analytics-actions .button {font-size:.9rem;max-width:100%;padding-inline:16px}
+  .overview-home .analytics-actions .button img {min-width:16px}
+  .overview-home .overview-links {column-gap:18px}
+  .overview-home .steps .number {font-size:1.25rem}
+  .overview-home .section-heading {gap:10px}
+  .overview-home .metrics {padding:10px}
+  .overview-home .cycle li {gap:8px}
+}
+@media(max-width:480px){
+  .overview-home .overview-links .line-link {font-size:.9rem}
+  .overview-home #solution .line-link:last-child {flex-basis:100%}
+}
+
+/* Consent applies only to preparing the reply. Direct mail stays available. */
+.draft-control {display:grid;justify-items:start;gap:16px;width:100%;min-width:0}
+.draft-control[hidden],.long-draft[hidden] {display:none}
+.draft-fields {width:100%;min-width:0;grid-template-columns:minmax(0,1fr)}
+.draft-fields textarea::placeholder,.draft-fields input::placeholder {color:#655f71}
+.consent-row {display:flex;gap:10px;align-items:flex-start;color:#393347;font-size:.89rem;line-height:1.5}
+.consent-row label,.contact-form .consent-row label {display:inline;font:inherit;cursor:pointer}
+.consent-row input {accent-color:#5c36bd;flex:0 0 21px;width:21px;height:21px;margin:0;cursor:pointer}
+.consent-row a,.draft-privacy a,.email-panel .small a {color:#50309b;text-underline-offset:3px}
+.email-panel .draft-privacy,.creator-brief .draft-privacy {margin:0;font-size:.85rem;line-height:1.5}
+.email-panel .small {color:#50495e}
+.email-panel .long-draft {color:#84351c}
+.creator-brief .draft-control {margin-block:16px 12px}
+.creator-brief .container>div:last-child p {max-width:none;margin:0}
+.creator-brief .mail-draft {justify-self:start;background:#5c36bd;color:#fff}
+.creator-brief .mail-draft:hover {background:#49299b}
+.contact-form input[type=checkbox]:focus-visible,
+:where(.overview-home,.interior-page,.site-footer,.header) :is(a,button):focus-visible {
+  outline:3px solid #6840db;outline-offset:3px
+}
+.overview-home .dark :is(a,button):focus-visible,.site-footer a:focus-visible {outline-color:#deffa0}
+.shopping-services p {margin-top:16px;color:#49465a;line-height:1.6}
+.shopping-services dl>div:last-child {padding-bottom:0}
+
+/* Document pages and the shared footer. */
+.legal-page {padding-block:clamp(116px,10vw,148px) clamp(36px,5vw,68px)}
+.legal-page h1 {font-size:clamp(1.7rem,3.3vw,3rem);max-width:27ch;letter-spacing:-.035em;line-height:1.16;overflow-wrap:anywhere}
+.legal-page .edition {color:#585169;font-size:.9rem;margin:14px 0 28px}
+.legal-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.47fr);gap:clamp(24px,6.6vw,104px);align-items:start}
+.legal-page section {padding:0;max-width:72ch}
+.legal-page section+section {margin-top:28px}
+.legal-layout h2 {font-size:clamp(1.1rem,1.6vw,1.38rem);line-height:1.35;letter-spacing:-.025em;margin-bottom:12px}
+.legal-layout p {line-height:1.68;color:#373346;overflow-wrap:anywhere}
+.legal-layout p+p {margin-top:10px}
+.legal-layout aside {border-radius:18px;padding:clamp(18px,2vw,28px);background:#f4f2fb}
+.legal-layout a {color:#523198;line-height:1.55;text-underline-offset:3px}
+.legal-layout aside>a {display:block;margin-top:12px}
+.site-footer {background:#211d2b;color:white;padding:36px 0 20px}
+.foot-grid {display:grid;grid-template-columns:1fr .9fr .74fr 1.36fr;gap:clamp(22px,3vw,44px)}
+.foot-grid nav {display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.foot-grid h2 {font:550 1rem/1.45 Unbounded,Arial,sans-serif;color:white;margin:0 0 8px;letter-spacing:-.02em}
+.foot-grid a {display:inline-flex;align-items:center;min-height:30px;text-decoration:none;line-height:1.5;font-size:.9rem;color:#e1ddec;padding-block:4px}
+.foot-grid a:hover,.foot-grid a:focus-visible {color:#deffa0;text-decoration:underline;text-underline-offset:4px}
+.foot-brand a:first-child {padding:0}
+.foot-brand img {display:block;width:172px;height:auto;max-width:100%}
+.foot-brand p {color:#c6c1d5;font-size:.88rem;margin:16px 0 0}
+.foot-brand a[href^="mailto:"] {font-size:1.04rem;color:#deffa0;font-weight:600;overflow-wrap:anywhere}
+.foot-company {display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:22px;border-top:1px solid #50495d;padding-top:16px;color:#cac5d7}
+.foot-company p {font-size:.82rem;line-height:1.5}
+.foot-company p:first-child {margin-right:auto}
+@media(max-width:1050px){
+  .foot-grid {grid-template-columns:1fr .95fr .72fr 1.15fr;gap:20px}
+  .foot-brand a[href^="mailto:"] {font-size:.93rem}
+}
+@media(max-width:900px){
+  .foot-grid {grid-template-columns:1fr 1fr;gap:20px 32px}
+  .foot-grid a {min-height:36px}
+  .foot-company p:first-child {width:100%}
+  .legal-layout {grid-template-columns:minmax(0,1fr)}
+  .legal-layout aside {max-width:72ch}
+}
+@media(max-width:580px){
+  .foot-grid {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 12px}
+  .foot-brand,.foot-docs {grid-column:1/-1}
+  .foot-grid a {font-size:.88rem;min-height:38px;overflow-wrap:anywhere}
+  .foot-grid h2 {font-size:.95rem;margin-bottom:4px}
+  .foot-brand p {margin-top:10px}
+  .foot-brand a[href^="mailto:"] {font-size:1.02rem}
+  .foot-company {gap:4px 12px;margin-top:16px}
+  .foot-company p {font-size:.78rem;text-wrap:balance}
+  .foot-docs a {text-wrap:balance}
+  .site-footer {padding-top:26px}
+  .legal-page {padding-top:96px}
+  .legal-layout p {font-size:.95rem}
+}
+@media(pointer:coarse),(prefers-reduced-motion:reduce){
+  html {scroll-behavior:auto}
+}
+
+.detail-dialog .visual-label,.detail-dialog .visual-path span,.detail-dialog .formula div {font-size:.75rem}
+.detail-dialog .button {background:#5837b0;color:white}
+.detail-dialog .button:hover {background:#44258c}
+.detail-dialog .visual-path span,.detail-dialog .formula div {overflow-wrap:anywhere;min-width:0}
+.overview-home .hero-tagline {color:#5532b2}

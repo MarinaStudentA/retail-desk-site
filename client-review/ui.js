@@ -26,17 +26,39 @@ if (typeof HTMLDialogElement !== 'undefined' && typeof HTMLDialogElement.prototy
 for (const dialog of document.querySelectorAll('dialog')) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
 }
-for (const panel of document.querySelectorAll('.email-panel')) {
-  const draft = panel.querySelector('.mail-draft');
-  const lengthNote = panel.querySelector('.long-draft');
-  const brand = panel.querySelector('[data-brand]');
+
+// Drafts are prepared locally. Only the visitor's mail app can send a message.
+function mailPart(value) {
+  const clean = value.toWellFormed ? value.toWellFormed() :
+    Array.from(value, char => /^[\uD800-\uDFFF]$/.test(char) ? '\uFFFD' : char).join('');
+  return encodeURIComponent(clean);
+}
+
+for (const panel of document.querySelectorAll('.draft-control')) {
+  const checkbox = panel.querySelector('input[type="checkbox"]');
   const message = panel.querySelector('[data-message]');
-  // Keep the entire request in the body. Address and subject are fixed.
-  function updateDraft() {
-    const body = [brand.value.trim(), message.value.trim().replace(/\r\n|\r|\n/g, '\r\n')].filter(Boolean).join('\r\n\r\n');
-    draft.href = 'mailto:info@retaildesk.tech?subject=Retail%20Desk&body=' + encodeURIComponent(body.toWellFormed ? body.toWellFormed() : Array.from(body, char => /^[\uD800-\uDFFF]$/.test(char) ? '\uFFFD' : char).join(''));
-    lengthNote.hidden = draft.href.length <= 2000;
+  const brand = panel.querySelector('[data-brand]');
+  const warning = panel.querySelector('.long-draft');
+  const {subject, template, version} = panel.dataset;
+  const prefix = 'mailto:info@retaildesk.tech?subject=' + mailPart(subject) + '&body=';
+  const confirmation = 'Даю согласие на обработку моих персональных данных для ответа на обращение. Редакция от ' + version + '.';
+
+  function getDraft() {
+    const lines = template ? template.split('|').map(field => field + ': ').join('\r\n') :
+      [brand.value.trim(), message.value.trim()].filter(Boolean).join('\r\n\r\n');
+    return prefix + mailPart([confirmation, lines].join('\r\n\r\n').replace(/\r\n?|\n/g, '\r\n'));
   }
-  panel.querySelector('.draft-fields').hidden = false;
-  panel.addEventListener('input', updateDraft);
+
+  panel.addEventListener('input', () => {
+    warning.hidden = getDraft().length <= 2000;
+  });
+  panel.querySelector('.mail-draft').addEventListener('click', () => {
+    if (!checkbox.reportValidity()) return;
+    const url = getDraft();
+    warning.hidden = url.length <= 2000;
+    window.location.assign(url);
+  });
+  // Returning from another page must not implicitly confirm a different request.
+  window.addEventListener('pageshow', () => { checkbox.checked = false; });
+  panel.hidden = false;
 }
